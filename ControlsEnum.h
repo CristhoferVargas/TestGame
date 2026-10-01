@@ -6,3 +6,4 @@ enum class KeyName {
 	right,
 	noneKey
 };
+ 
