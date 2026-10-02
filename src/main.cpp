@@ -20,26 +20,12 @@ const int screenHeight = 600;
 
 int main ()
 {
-	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
 
-	InitWindow(screenWidth, screenHeight, "TestGame");
-
-	// Utility function from resource_dir.h to find the resources folder and set it as the current working directory so we can load from it
-	SearchAndSetResourceDir("resources");
-
-	Texture wabbit = LoadTexture("wabbit_alpha.png");
-
-	Controls controls;
-	Game game(controls);
+	Game game = Game();
 	
 	// game loop
-	while (!WindowShouldClose())		// run the loop until the user presses ESCAPE or presses the Close button on the window
-	{
-		game.update(GetFrameTime());
-		game.draw(screenWidth, screenHeight);
-	}
+	game.runGameLoop();
 
 	// destroy the window and cleanup the OpenGL context
-	CloseWindow();
 	return 0;
 }

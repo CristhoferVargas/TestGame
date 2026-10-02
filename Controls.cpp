@@ -13,7 +13,6 @@ Controls::~Controls() {
 
 bool Controls::getUpKey(float dt) {
 	if (IsKeyDown(upKey)) {
-		upKeyTimer += dt;
 		return true;
 	} else {
 		upKeyTimer = 0.0f;
@@ -23,17 +22,14 @@ bool Controls::getUpKey(float dt) {
 
 bool Controls::getDownKey(float dt) {
 	if (IsKeyDown(downKey)) {
-		downKeyTimer += dt;
 		return true;
 	} else {
-		downKeyTimer = 0.0f;
 		return false;
 	}
 }
 
 bool Controls::getLeftKey(float dt) {
 	if (IsKeyDown(leftKey)) {
-		leftKeyTimer += dt;
 		return true;
 	} else {
 		leftKeyTimer = 0.0f;
@@ -43,7 +39,6 @@ bool Controls::getLeftKey(float dt) {
 
 bool Controls::getRightKey(float dt) {
 	if (IsKeyDown(rightKey)) {
-		rightKeyTimer += dt;
 		return true;
 	} else {
 		rightKeyTimer = 0.0f;
@@ -52,6 +47,10 @@ bool Controls::getRightKey(float dt) {
 }
 
 bool Controls::isKeyPressed(KeyboardKey key) {
+	return IsKeyPressed(key);
+}
+
+bool Controls::isKeyDown(KeyboardKey key) {
 	return IsKeyDown(key);
 }
 
@@ -114,5 +113,20 @@ float Controls::getKeyTimer(KeyName keyname) {
 		return rightKeyTimer;
 	default:
 		return 0.0f; // Return 0 for noneKey or any other case
+	}
+}
+
+void Controls::updateControls(float dt) {
+	if (IsKeyDown(upKey)) {
+		upKeyTimer += dt;
+	}
+	if (IsKeyDown(downKey)) {
+		downKeyTimer += dt;
+	}
+	if (IsKeyDown(leftKey)) {
+		leftKeyTimer += dt;
+	}
+	if (IsKeyDown(rightKey)) {
+		rightKeyTimer += dt;
 	}
 }

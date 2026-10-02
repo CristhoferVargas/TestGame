@@ -24,7 +24,9 @@ public:
 	KeyName getReleasedKey();
 	bool isKeyReleased();
 	bool isKeyPressed(KeyboardKey key);
+	bool isKeyDown(KeyboardKey key);
 	float getKeyTimer(KeyName keyname);
 	void setUpKey(KeyboardKey key, KeyName keyname);
+	void updateControls(float dt);
 };
 
