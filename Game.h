@@ -1,6 +1,7 @@
 #pragma once
 #include "raylib.h"
 #include "Controls.h"
+#include "Player.h"
 
 class Game
 {
@@ -17,6 +18,7 @@ private:
 	float GetGameFPS() {
 		return 1.0f / GetFrameTime();
 	}
+	Player player = Player({ screenWidth / 2.0f, screenHeight / 2.0f }, 200.0f, 20.0f);
 public:
 	Game();
 	~Game();

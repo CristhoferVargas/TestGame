@@ -4,15 +4,16 @@
 #include "Controls.h"
 #include "ControlsEnum.h"
 #include "resource_dir.h"
+#include "Button.h"
+#include "Player.h"
 
 using namespace std;
 
 void Game::draw(int width, int height, int tps) {
 	// Draw game elements here
+	player.draw();
 	BeginDrawing();
 	ClearBackground(LIGHTGRAY);
-	// Example: Draw a rectangle
-	DrawCircle(width / 2, height / 2, 50, BLUE);
 	string fps = "FPS: " + std::to_string(GetFPS());
 	string tpsText = TextFormat("TPS: %d", tps);
 	DrawText(fps.c_str(), 10, 10, 20, BLACK);
@@ -22,11 +23,9 @@ void Game::draw(int width, int height, int tps) {
 
 void Game::update(float dt) {
 
-	// CONTROL HANDLING
-	if (controls.isKeyReleased()) {
-		KeyName releasedKey = controls.getReleasedKey();
-		cout << "Key released: " << static_cast<int>(releasedKey) << " for " << controls.getKeyTimer(releasedKey) << " seconds" << endl;
-	}
+	Vector2 movement = controls.getMovementVector();
+	player.update(dt, movement);
+
 	if (controls.getUpKey(dt)) {
 	}
 	if (controls.getDownKey(dt)) {
@@ -38,6 +37,9 @@ void Game::update(float dt) {
 	controls.updateControls(dt);
 
 	//DEBUGGING
+
+	//Update
+
 }
 
 Game::Game(){
@@ -63,29 +65,6 @@ void Game::runGameLoop() {
 	int stepCount = 0;
 	bool limitless = false;
 	while (!WindowShouldClose()) {
-		if (controls.isKeyPressed(KEY_ENTER)) {
-			if (targetFPS == 60) {
-				targetFPS = 144;
-				SetTargetFPS(targetFPS);
-			}
-			else if (targetFPS == 144) {
-				targetFPS = 30;
-				SetTargetFPS(targetFPS);
-			}
-			else if (targetFPS == 30) {
-				targetFPS = 60;
-				SetTargetFPS(targetFPS);
-			}
-		}
-		if (controls.isKeyPressed(KEY_SPACE)) {
-			limitless = !limitless;
-			if (limitless) {
-				SetTargetFPS(0); // Set to 0 for limitless FPS
-			}
-			else {
-				SetTargetFPS(targetFPS); // Restore to the last set target FPS
-			}
-		}
 
 		windowClock += GetFrameTime();
 

@@ -25,8 +25,10 @@ public:
 	bool isKeyReleased();
 	bool isKeyPressed(KeyboardKey key);
 	bool isKeyDown(KeyboardKey key);
+	bool isMoving();
 	float getKeyTimer(KeyName keyname);
 	void setUpKey(KeyboardKey key, KeyName keyname);
 	void updateControls(float dt);
+	Vector2 getMovementVector();
 };
 
